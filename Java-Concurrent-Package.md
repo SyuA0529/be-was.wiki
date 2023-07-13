@@ -7,6 +7,10 @@
 
 [망나니개발자: [Java] Callable, Future 및 Executors, Executor, ExecutorService, ScheduledExecutorService에 대한 이해 및 사용법](https://mangkyu.tistory.com/259)
 
+[Java의 concurrent 패키지 알아보기 (1) Lock을 사용한 동기화](https://zion830.tistory.com/57)
+
+[Java의 concurrent 패키지 알아보기 (2) Atomic Type 사용하기](https://zion830.tistory.com/58)
+
 # Package java.util.concurrent
 - 동시 프로그래밍에 유용한 유틸리티 클래스들 제공
 - Thread와 Runnable의 단점 및 한계점들을 극복
@@ -23,6 +27,7 @@
 - 값의 반환이 불가능(처리 결과를 알 수 없음)
 - 매번 쓰레드 생성과 종료하는 오버헤드가 발생
 - 쓰레드들의 관리가 어려움
+`
 
 ## Executors
 ![image](https://github.com/SyuA0529/be-was/assets/45464572/56546846-a052-4561-bd37-27df994808b5)
@@ -64,4 +69,31 @@ void future() {
     executorService.shutdown();
 }
 ```
+
+## Package java.util.concurrent.locks
+- 상호 배제를 위한 Lock API 제공
+    - synchronized 블록을 사용했을 때와 동일한 메커니즘으로 동작
+    - synchronized를 더욱 유연하고 정교하게 처리하기 위해 사용하는 것이지 대체하는 목적을 가지진 않음
+
+### Interface
+- Lock: 한번에 한 스레드만 공유 자원에 엑세스(RW) 가능
+- ReadWriteLock: 공유 자원을 여러 스레드가 동시에 read할 수 있으나 write는 한번에 한 스레드만 가능
+- Condition: Object 클래스의 monitor method인 wait, nofity, notifyAll 메서드를 await, signal, signalAll로 대체
+
+## java.util.concurrent.atomic.Atomic Type
+- 단일 변수에 대해서 Atomic Operations을 지원
+- 내부적으로 Compare-And-Swap(CAS) 알고리즘을 사용해 lock 없이 동기화 처리 가능
+
+### 💡 Compare-And-Swap(CAS) 알고리즘
+
+주어진 값과 실제 메모리에 저장된 데이터를 비교해서 두 개가 일치할때만 값을 업데이트하는 알고리즘
+> It compares the contents of a memory location with a given value and, only if they are the same, modifies the contents of that memory location to a new given value.
+
+
+### 주요 클래스
+- AtomicBoolean
+- AtomicInteger
+- AtomicLong
+- AtomicIntegerArray
+- AtomicDoubleArray
 
