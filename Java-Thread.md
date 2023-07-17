@@ -7,6 +7,8 @@
 
 [Java on Solaris 7 Developer's Guide: Multithreading Models](https://docs.oracle.com/cd/E19620-01/805-4031/6j3qv1oej/index.html)
 
+[HotSpot Runtime Overview](https://openjdk.org/groups/hotspot/docs/RuntimeOverview.html)
+
 # Java Thread
 
 ## java.lang.Thread
@@ -55,8 +57,6 @@ one-to-one 모델에서 각 User Thread는 하나의 Kernel Thread에 매핑된�
 이 구현 방식은 User Thread가 많아지면 많아질 수록 Kernel Thread 또한 많아져야 하므로 User Thread 수를 제한한다.
 
 가장 최근의 oracle hot spot VM은 One-to-One model을 사용한다.
-
-[HotSpot Runtime Overview](https://openjdk.org/groups/hotspot/docs/RuntimeOverview.html)
 
 ## Native Thread Model(Many-to-Many)
 
