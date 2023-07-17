@@ -46,13 +46,16 @@ Thread Model은 3가지 종류가 존재한다.
 
 many-to-one 모델에서 모든 User Thread는 라이브러리 스케줄러에 의해 하나의 Kernel Thread에 매핑되고, 모든 User Thread 프로그래밍 기능은 라이브러리에서 완전히 처리된다. 따라서 커널 입장에서는 몇 개의 User Thread가 생성 되었는지 알지 못하기 때문에 multi-core 프로세서 위에서 동작함에도 불구하고 multi-core의 장점을 얻지 못한다는 단점이 존재한다.
 
-## One-to-One model
+## One-to-One model(가장 최근 JVM)
 
 ![image](https://github.com/SyuA0529/be-was/assets/45464572/ff931d97-81c4-4b78-8f65-f09044a74a95)
 
 one-to-one 모델에서 각 User Thread는 하나의 Kernel Thread에 매핑된다. 따라서 User Thread 프로그래밍 기능은 Kernel Thread에 의해 처리된다.
 
 이 구현 방식은 User Thread가 많아지면 많아질 수록 Kernel Thread 또한 많아져야 하므로 User Thread 수를 제한한다.
+
+가장 최근의 oracle hot spot VM은 One-to-One model을 사용한다.
+[HotSpot Runtime Overview](https://openjdk.org/groups/hotspot/docs/RuntimeOverview.html)
 
 ## Native Thread Model(Many-to-Many)
 
